@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+:root {
+  --main-bg: rgba(16,16,16,0.85);
+  --accent: #5865F2;
+}
+body { margin:0; font-family:'Poppins',sans-serif; color:#eee; }
+.bg {
+  background: url('assets/fondo.jpg') center/cover no-repeat;
+  position: fixed; top:0; left:0; width:100%; height:100%; filter:brightness(0.4);
+}
+nav {
+  position: sticky; top:0; display:flex; align-items:center;
+  background: var(--main-bg); padding:1rem;
+}
+nav .logo { font-size:1.4rem; font-weight:600; color:var(--accent); }
+nav input {
+  margin-left:2rem; flex:1; padding:.5rem 1rem; border-radius:4px;
+  background:#222; border:none; color:#fff;
+}
+main { padding:2rem; display:grid; gap:1.5rem; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+.card {
+  background: var(--main-bg); border-radius:8px; padding:1.5rem;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5); transition:transform .2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card h3 { margin-bottom: .5rem; color:var(--accent); }
+.card p { font-size:.95rem; line-height:1.4; }
