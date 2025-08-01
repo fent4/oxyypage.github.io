@@ -31,15 +31,39 @@
       background: var(--main-bg);
       line-height: 1.5;
       scroll-behavior: smooth;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    /* Fondo con filtro */
-    .bg {
+    /* Fondo con blur */
+    .bg-container {
       position: fixed;
       inset: 0;
+      overflow: hidden;
+      z-index: -2;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
       background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1470&q=80') no-repeat center center / cover;
-      filter: brightness(0.3) saturate(1.3);
+      filter: brightness(0.3) saturate(1.3) blur(10px);
+      transform: scale(1.1);
       z-index: -1;
+    }
+
+    /* Contenedor principal para contenido, con fondo semitransparente y blur (backdrop-filter) */
+    .content-wrapper {
+      width: 100%;
+      max-width: 960px;
+      padding: 2rem 1.2rem 4rem 1.2rem;
+      background: rgba(24, 27, 35, 0.85);
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.7);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      user-select: none;
     }
 
     /* Navbar */
@@ -52,6 +76,9 @@
       justify-content: space-between;
       align-items: center;
       padding: 0.8rem 2rem;
+      margin-bottom: 2rem;
+      border-radius: 12px;
+      user-select: none;
       z-index: 100;
     }
 
@@ -61,6 +88,7 @@
       color: var(--accent);
       letter-spacing: 1px;
       cursor: default;
+      user-select: none;
     }
 
     nav .menu a {
@@ -71,6 +99,7 @@
       position: relative;
       transition: color 0.3s;
       font-size: 1rem;
+      user-select: none;
     }
 
     nav .menu a:hover,
@@ -96,31 +125,10 @@
       background: #2563eb;
     }
 
-    /* Secciones generales */
-    section {
-      max-width: 900px;
-      margin: 4rem auto 6rem auto;
-      padding: 0 1.2rem;
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
-      user-select: none;
-    }
-
-    section h2 {
-      font-size: 2.2rem;
-      margin-bottom: 1.2rem;
-      color: var(--accent);
-      font-weight: 700;
-      text-align: center;
-      letter-spacing: 1px;
-    }
-
     /* Header principal */
     header.hero {
-      max-width: 900px;
-      margin: 6rem auto 3rem auto;
-      padding: 3rem 1.5rem 3rem 1.5rem;
+      margin-bottom: 3rem;
+      padding: 3rem 1.5rem;
       background: var(--card-bg);
       border-radius: 14px;
       box-shadow: 0 8px 30px rgba(0,0,0,0.8);
@@ -142,12 +150,28 @@
       font-weight: 600;
     }
 
+    /* Secciones generales */
+    section {
+      margin-bottom: 4rem;
+    }
+
+    section h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
     /* Feature boxes */
     .features {
       display: flex;
       justify-content: center;
       gap: 2.4rem;
       flex-wrap: wrap;
+      user-select: none;
     }
 
     .feature-box {
@@ -155,7 +179,7 @@
       padding: 1.8rem 2.2rem;
       border-radius: 12px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-      flex: 1 1 250px;
+      flex: 1 1 280px;
       max-width: 280px;
       cursor: default;
       transition: background-color 0.3s;
@@ -184,11 +208,14 @@
       display: grid;
       grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
       gap: 1.8rem;
+      max-height: 400px;
+      overflow-y: auto;
+      padding-right: 6px;
     }
 
     .command-box {
       background: #212536;
-      padding: 1.6rem 1.8rem;
+      padding: 1.4rem 1.6rem;
       border-radius: 10px;
       box-shadow: 0 3px 12px rgba(0,0,0,0.6);
       position: relative;
@@ -204,32 +231,34 @@
       font-size: 1.3rem;
       color: var(--accent);
       margin-bottom: 0.4rem;
+      user-select: text;
     }
 
     .command-box p {
       font-size: 0.95rem;
       color: var(--text-lighter);
       margin-bottom: 0.6rem;
+      user-select: text;
     }
 
     .command-box code {
       display: block;
       background: #0f1216;
-      padding: 0.35rem 0.5rem;
+      padding: 0.3rem 0.5rem;
       border-radius: 5px;
       font-family: monospace;
       font-size: 0.9rem;
       user-select: text;
       color: #6ee7b7;
-      margin-bottom: 0.6rem;
       white-space: nowrap;
       overflow-x: auto;
+      margin-bottom: 0.4rem;
     }
 
     .copy-btn {
       position: absolute;
       right: 0.7rem;
-      top: 1.5rem;
+      top: 1.3rem;
       background: var(--accent);
       border: none;
       border-radius: 6px;
@@ -240,6 +269,10 @@
       cursor: pointer;
       transition: background-color 0.3s;
       user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
     }
 
     .copy-btn:hover {
@@ -256,6 +289,7 @@
       animation: fadeInOut 1.5s forwards;
       pointer-events: none;
       user-select: none;
+      font-weight: 600;
     }
 
     @keyframes fadeInOut {
@@ -362,116 +396,184 @@
       header.hero p {
         font-size: 1rem;
       }
+      .features {
+        gap: 1.2rem;
+      }
       section {
-        margin: 3rem 0 5rem 0;
+        margin-bottom: 3rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="bg"></div>
+  <div class="bg-container">
+    <div class="bg"></div>
+  </div>
 
-  <nav>
-    <div class="logo">Oxy Bot</div>
-    <div class="menu">
-      <a href="#features" class="nav-link active">Características</a>
-      <a href="#commands" class="nav-link">Comandos</a>
-      <a href="#faq" class="nav-link">Preguntas</a>
-      <a href="#download" class="nav-link">Descargar</a>
-    </div>
-    <button class="discord-btn" onclick="window.open('https://discord.gg/oxyy', '_blank')">Únete al Discord</button>
-  </nav>
+  <div class="content-wrapper">
 
-  <header class="hero" id="home">
-    <h1>Oxy Bot para Discord</h1>
-    <p>El mejor bot para gestionar tu servidor de Discord, con comandos avanzados, sistema antibots, autoroles, y mucho más.</p>
-  </header>
-
-  <section id="features">
-    <h2>Características</h2>
-    <div class="features">
-      <div class="feature-box">
-        <h3>Comandos Avanzados</h3>
-        <p>Soporte para comandos prefix y slash, con administración completa y opciones configurables.</p>
+    <nav>
+      <div class="logo">Oxy Bot</div>
+      <div class="menu">
+        <a href="#features" class="nav-link active">Características</a>
+        <a href="#commands" class="nav-link">Comandos</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="#download" class="nav-link">Showcase</a>
       </div>
-      <div class="feature-box">
-        <h3>Sistema AntiBots</h3>
-        <p>Protección avanzada contra bots maliciosos, whitelist y acciones automáticas configurables.</p>
+      <button class="discord-btn" onclick="window.open('https://discord.gg/nMu4hbEQ', '_blank')">Discord</button>
+    </nav>
+
+    <header class="hero" id="home">
+      <h1>Oxy Bot para Discord</h1>
+      <p>Bot pequeño pero demasiado suficiente, para una comunidad grande o pequeña con demasiados comandos y teniendo actualizaciones recientemente.</p>
+    </header>
+
+    <section id="features">
+      <h2>Características</h2>
+      <div class="features">
+        <div class="feature-box">
+          <h3>Comandos Avanzados</h3>
+          <p>Soporte para comandos prefix y slash, con administración completa y opciones configurables.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Proteccion ah roles</h3>
+          <p>Proteccion para roles, whitelist, block invites, logs todo en 1 solo bot.</p>
+        </div>
+        <div class="feature-box">
+          <h3>Configuracion del bot</h3>
+          <p>Facilmente configurable por si no quieres meterte mucho tiempo en configurar tu serivdor de discord.</p>
+        </div>
       </div>
-      <div class="feature-box">
-        <h3>Autoroles y Gestión</h3>
-        <p>Fácil configuración de roles con botones, reacciones y comandos, todo guardado en base de datos local.</p>
+    </section>
+
+    <section id="commands">
+      <h2>Comandos</h2>
+      <input type="text" id="search-input" placeholder="Search" autocomplete="off" />
+
+      <div class="commands-grid" id="commands-list">
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="commands">
-    <h2>Comandos</h2>
-    <input type="text" id="search-input" placeholder="Buscar comandos..." autocomplete="off" />
+    <section id="faq">
+      <h2>FAQ</h2>
 
-    <div class="commands-grid" id="commands-list">
-      <!-- Aquí irán los comandos -->
-    </div>
-  </section>
+      <div class="faq-item">
+        <div class="faq-question">¿Como puedo invitar el bot ami servidor?</div>
+        <div class="faq-answer">Tienes que unirte al servidor discord y darle al canal #bot y ahi podras invitar el bot a tu servidor</div>
+      </div>
 
-  <section id="faq">
-    <h2>Preguntas Frecuentes</h2>
+      <div class="faq-item">
+        <div class="faq-question">¿Que permisos necesita el bot?</div>
+        <div class="faq-answer">Para que el bot funcione correctamente, se recomienda que lo inviten como administrador.</div>
+      </div>
 
-    <div class="faq-item">
-      <div class="faq-question">¿Cómo instalo Oxy Bot en mi servidor?</div>
-      <div class="faq-answer">Solo tienes que unirte al servidor oficial y usar el comando de invitación, o visitar nuestra web para generar el link de invitación con los permisos adecuados.</div>
-    </div>
+    <section id="download">
+      <h2>Showcase</h2>
+      <p style="text-align:center; font-size:1.2rem;">Soon..</p>
+    </section>
 
-    <div class="faq-item">
-      <div class="faq-question">¿Qué permisos necesita el bot?</div>
-      <div class="faq-answer">El bot requiere permisos de administrador para funcionar correctamente y para aplicar todas las funciones de seguridad y gestión.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Cómo funciona el sistema antibots?</div>
-      <div class="faq-answer">Detecta bots invitados mediante logs de auditoría y aplica sanciones automáticas según la configuración del servidor, con whitelist para bots y usuarios permitidos.</div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-question">¿Se pueden configurar autoroles personalizados?</div>
-      <div class="faq-answer">Sí, puedes configurar roles para asignar automáticamente o mediante botones y reacciones con comandos sencillos y permisos controlados.</div>
-    </div>
-  </section>
-
-  <section id="download">
-    <h2>Descargar</h2>
-    <p style="text-align:center; font-size:1.2rem;">Próximamente estará disponible para descarga directa y documentación completa.</p>
-  </section>
+  </div>
 
   <script>
-    // Datos de ejemplo: comandos (prefix y slash)
     const commands = [
-      {name: 'autorole', type: 'prefix', description: 'Configura el rol automático para nuevos miembros.'},
-      {name: 'buttonrole', type: 'prefix', description: 'Crea roles asignables con botones.'},
-      {name: 'reactionrole', type: 'prefix', description: 'Gestiona roles mediante reacciones.'},
-      {name: 'antibots setup', type: 'slash', description: 'Configura el sistema antibots del servidor.'},
-      {name: 'antibots ver config', type: 'slash', description: 'Muestra la configuración actual del antibots.'},
-      {name: 'embed', type: 'slash', description: 'Envía un embed personalizado.'},
-      {name: 'ping', type: 'prefix', description: 'Muestra la latencia del bot.'},
-      {name: 'leaderboard', type: 'prefix', description: 'Muestra el ranking de usuarios con más mensajes.'}
+      {name: 'topic (text)', type: 'prefix', description: 'Configura el topic del canal.'},
+      {name: 'tempban (member) <duration> <reason>', type: 'prefix', description: 'Banea temporalmente a un miembro.'},
+      {name: 'naughty (channel)', type: 'prefix', description: 'Marca un canal como restrictivo.'},
+      {name: 'permissions <member or channel>', type: 'prefix', description: 'Muestra permisos de un miembro o canal.'},
+      {name: 'raid (time) (kick or ban) <reason>', type: 'prefix', description: 'Configura modo raid con acción y motivo.'},
+      {name: 'forcenickname (member) (name to set)', type: 'prefix', description: 'Forzar apodo a un miembro.'},
+      {name: 'forcenickname list', type: 'prefix', description: 'Lista apodos forzados.'},
+      {name: 'hide (channel) (role or member)', type: 'prefix', description: 'Oculta un canal para un rol o miembro.'},
+      {name: 'unhide (channel) (role or member)', type: 'prefix', description: 'Quita la ocultación de un canal.'},
+      {name: 'rename (member) <new nick>', type: 'prefix', description: 'Renombra a un miembro.'},
+      {name: 'revokefiles off (channel)', type: 'prefix', description: 'Revoca permisos para archivos en canal.'},
+      {name: 'revokefiles on (channel)', type: 'prefix', description: 'Permite archivos en canal.'},
+      {name: 'revokefiles <on or off> (channel)', type: 'prefix', description: 'Configura revocación de archivos.'},
+      {name: 'lock', type: 'prefix', description: 'Bloquea el canal actual.'},
+      {name: 'unlock', type: 'prefix', description: 'Desbloquea el canal actual.'},
+      {name: 'log add #channel event', type: 'prefix', description: 'Agrega un log para evento en canal.'},
+      {name: 'log remove #channel event', type: 'prefix', description: 'Elimina un log de evento en canal.'},
+      {name: 'log ignore @user #channel', type: 'prefix', description: 'Ignora logs para usuario en canal.'},
+      {name: 'log ignore list', type: 'prefix', description: 'Lista usuarios ignorados en logs.'},
+      {name: 'log color #channel event colorHex', type: 'prefix', description: 'Configura color de logs.'},
+      {name: 'log color list #channel', type: 'prefix', description: 'Lista colores configurados.'},
+      {name: 'birthday', type: 'prefix', description: 'Muestra cumpleaños.'},
+      {name: 'birthday set', type: 'prefix', description: 'Configura cumpleaños.'},
+      {name: 'birthday channel #channel', type: 'prefix', description: 'Configura canal para cumpleaños.'},
+      {name: 'birthday role @role', type: 'prefix', description: 'Configura rol para cumpleaños.'},
+      {name: 'birthday list', type: 'prefix', description: 'Lista cumpleaños configurados.'},
+      {name: 'birthday celebrate @rol', type: 'prefix', description: 'Celebra cumpleaños para rol.'},
+      {name: 'birthday celebrate-list', type: 'prefix', description: 'Lista celebraciones.'},
+      {name: 'birthday config', type: 'prefix', description: 'Configura opciones de cumpleaños.'},
+      {name: 'block invites', type: 'prefix', description: 'Bloquea invitaciones.'},
+      {name: 'unblock invites', type: 'prefix', description: 'Desbloquea invitaciones.'},
+      {name: 'guildicon', type: 'prefix', description: 'Muestra el icono del servidor.'},
+      {name: 'guildbanner', type: 'prefix', description: 'Muestra el banner del servidor.'},
+      {name: 'userinfo', type: 'prefix', description: 'Muestra info de usuario.'},
+      {name: 'whitelist list', type: 'prefix', description: 'Lista whitelist.'},
+      {name: 'whitelist add', type: 'prefix', description: 'Añade a whitelist.'},
+      {name: 'whitelist remove', type: 'prefix', description: 'Quita de whitelist.'},
+      {name: 'whitelist check', type: 'prefix', description: 'Chequea whitelist.'},
+      {name: 'st-proc', type: 'prefix', description: 'Activa el sistema blacklist roles.'},
+      {name: 'st-proc off', type: 'prefix', description: 'Apaga el sistema de blacklist.'},
+      {name: 'rlx @rol', type: 'prefix', description: 'Bloque un rol para que ningun otro usuario lo pueda tener'},
+      {name: 'rlxlist', type: 'prefix', description: 'Lista de roles en la blacklist'},
+      {name: 'ban', type: 'prefix', description: 'Banea a un usuario.'},
+      {name: 'unban', type: 'prefix', description: 'Quita el ban a usuarios.'},
+      {name: 'hardban', type: 'prefix', description: 'Banea a usuario permanentemente.'},
+      {name: 'unhardban', type: 'prefix', description: 'Quita el hardban.'},
+      {name: 'ping', type: 'prefix', description: 'Muestra latencia del bot.'},
+      {name: '8ball', type: 'prefix', description: 'Responde preguntas con bola 8 magica.'},
+      {name: 'roll', type: 'prefix', description: 'Lanza un dado.'},
+      {name: 'randomfact', type: 'prefix', description: 'Muestra un dato curioso.'},
+      {name: 'say', type: 'prefix', description: 'El bot repite lo que dices.'},
+      {name: 'flip', type: 'prefix', description: 'Lanza una moneda.'},
+      {name: 'rate', type: 'prefix', description: 'Califica algo del 1 al 10.'},
+      {name: 'setvanity <text> @rol', type: 'prefix', description: 'Configura vanity con texto y rol.'},
+      {name: 'vanity role add @rol', type: 'prefix', description: 'Añade rol vanity.'},
+      {name: 'vanity role remove @rol', type: 'prefix', description: 'Elimina rol vanity.'},
+      {name: 'vanity logchannel #channel', type: 'prefix', description: 'Configura canal de logs vanity.'},
+      {name: 'vanity awardchannel #channel', type: 'prefix', description: 'Configura canal de premios vanity.'},
+      {name: 'vanity thankmessage <message>', type: 'prefix', description: 'Configura mensaje de agradecimiento vanity.'},
+      {name: 'vanity view substring', type: 'prefix', description: 'Ver substring vanity.'},
+      {name: 'vanity view message', type: 'prefix', description: 'Ver mensaje vanity.'},
+      {name: 'vanity rolelist', type: 'prefix', description: 'Lista roles vanity.'},
+      {name: 'beso', type: 'prefix', description: 'Envía un beso virtual.'},
+      {name: 'avatar', type: 'prefix', description: 'Muestra avatar de usuario.'},
+      {name: 'banana', type: 'prefix', description: 'Envía banana divertida.'},
+      {name: 'ship', type: 'prefix', description: 'Calcula compatibilidad entre usuarios.'},
+      {name: 'stl', type: 'prefix', description: 'Comando personalizado.'},
+      {name: 'c', type: 'prefix', description: 'Comando personalizado.'},
+      {name: 'nuke', type: 'prefix', description: 'Elimina todos los mensajes del canal.'},
+      {name: 'jail', type: 'prefix', description: 'Encierra a un miembro en jail.'},
+      {name: 'unjail', type: 'prefix', description: 'Libera a un miembro de jail.'},
+      {name: 'settings', type: 'prefix', description: 'Muestra configuración del servidor.'},
+      {name: 'setup jail', type: 'prefix', description: 'Configura sistema jail.'},
+      {name: 'inrole', type: 'prefix', description: 'Muestra cuantos usuarios tienen un rol.'},
+      {name: 'r', type: 'prefix', description: 'Da o quita un rol a un usuario.'},
+      {name: 'rcreate', type: 'prefix', description: 'Crea un rol.'},
+      {name: 'r emoji', type: 'prefix', description: 'Asigna emoji a un rol.'},
+      {name: 'warn', type: 'prefix', description: 'Añade una advertencia a un usuario.'},
+      {name: 'timeout', type: 'prefix', description: 'Aísla temporalmente a un miembro.'},
+      {name: 'nitro', type: 'prefix', description: 'Genera un link de nitro random.'},
+      {name: 'suplantar', type: 'prefix', description: 'Suplanta a un miembro y envía un mensaje como él/ella.'},
+      {name: 'server', type: 'prefix', description: 'Muestra información del servidor.'}
     ];
 
     const commandsList = document.getElementById('commands-list');
     const searchInput = document.getElementById('search-input');
 
-    // Función para crear un bloque de comando
     function createCommandBlock(command) {
       const box = document.createElement('div');
       box.className = 'command-box';
       box.innerHTML = `
         <h3>${command.name} <small style="font-weight:400; font-size:0.75rem; color:#6ee7b7;">[${command.type}]</small></h3>
         <p>${command.description}</p>
-        <code>/${command.name}</code>
-        <button class="copy-btn" title="Copiar comando">📋</button>
+        <code>${command.name}</code>
+        <button class="copy-btn" title="Copy command">📋</button>
         <span class="copied-msg">Copiado!</span>
       `;
 
-      // Copiar al portapapeles
       const btn = box.querySelector('.copy-btn');
       const code = box.querySelector('code').innerText;
       const copiedMsg = box.querySelector('.copied-msg');
@@ -491,10 +593,9 @@
       return box;
     }
 
-    // Renderizar todos los comandos
     function renderCommands(filter = '') {
       commandsList.innerHTML = '';
-      const filtered = commands.filter(c => 
+      const filtered = commands.filter(c =>
         c.name.toLowerCase().includes(filter.toLowerCase()) ||
         c.description.toLowerCase().includes(filter.toLowerCase())
       );
@@ -507,22 +608,18 @@
       });
     }
 
-    // Inicializar
     renderCommands();
 
-    // Filtro en búsqueda
     searchInput.addEventListener('input', e => {
       renderCommands(e.target.value.trim());
     });
 
-    // FAQ toggle
     document.querySelectorAll('.faq-item').forEach(item => {
       item.addEventListener('click', () => {
         item.classList.toggle('active');
       });
     });
 
-    // Navbar scroll - activar enlace activo
     const navLinks = document.querySelectorAll('.nav-link');
     const sections = [...navLinks].map(a => document.querySelector(a.getAttribute('href')));
 
